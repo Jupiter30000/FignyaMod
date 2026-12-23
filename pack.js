@@ -9,15 +9,20 @@ const Pack = (() => {
   const maven = 'https://maven.fabricmc.net/';
   const info = 'Minecraft Java Edition ' + game + ' • FignyaMod ' + versions[0].v + `
 
-Windows — быстрый запуск
+Если ты уже вошёл в Minecraft Launcher и у тебя есть Fabric для Java 26.1.2
+1. Распакуй ZIP. Открой привычный лаунчер и выбери Java Edition → Установки → Новая установка.
+2. Выбери версию Fabric Loader 0.19.3 для 26.1.2. Укажи распакованную папку, где лежит mods.
+3. Сохрани установку и нажми «Играть». Запускать Minecraft.exe из архива не нужно.
+
+Windows — первый запуск
 Распакуй весь архив и дважды нажми START.cmd. Он открывает Minecraft.exe в папке сборки.
-Войди в аккаунт Microsoft с доступом к Java Edition, выбери FignyaMod и нажми «Играть».
+Выбери FignyaMod и нажми «Играть». Если лаунчер запросит вход, используй аккаунт с доступом к Java Edition.
 При первом запуске нужен интернет для загрузки Java и ресурсов.
 
 Если профиль не появился или лаунчер не открылся, используй ручную настройку.
 1. Если у тебя ещё нет Minecraft Launcher, запусти MinecraftInstaller.exe на Windows 10/11.
    На других системах скачай лаунчер с https://www.minecraft.net/ru-ru/download
-2. Войди в учётную запись Microsoft с доступом к игре. Закрой лаунчер.
+2. Если потребуется, войди в аккаунт Microsoft с доступом к игре. Закрой лаунчер.
 3. Скопируй папки versions и libraries из архива в каталог игры.
    В Windows нажми Win + R и введи %APPDATA%\\.minecraft
    При совпадении имён сохрани существующие файлы.

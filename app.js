@@ -43,7 +43,7 @@ const canUnpack=typeof window.showDirectoryPicker==='function' && window.isSecur
 const status=message=>{statusText.textContent=message};
 let running=false, controller=null, archive=null;
 if(canUnpack){
-  document.querySelector('#mode').textContent='Выбери папку для распаковки. Нужна лицензия.';
+  document.querySelector('#mode').textContent='Скачивание без входа. Для игры нужна лицензия.';
   zipOnly.hidden=false;
 }
 function downloadZip(){
@@ -74,7 +74,7 @@ async function startPack(unpack){
   manual.hidden=true;
   dismiss.disabled=false;
   dismiss.textContent='Отмена';
-  details.textContent='Клиент, лаунчер и установщик загружаются с серверов Mojang. Для игры нужна лицензия. Оставь вкладку открытой.';
+  details.textContent='Логин и пароль для скачивания не нужны. Оставь вкладку открытой.';
   const task=controller;
   try{
     archive=await Pack.make(status,task.signal);
@@ -85,10 +85,10 @@ async function startPack(unpack){
       dismiss.textContent='Сохранение…';
       const name=await Pack.save(folder,archive,status);
       status('ZIP сохранён и распакован');
-      details.textContent='В выбранной папке открой '+name+' и на Windows дважды нажми START.cmd. Выбери FignyaMod и нажми «Играть».';
+      details.textContent='В выбранной папке открой '+name+'. Уже вошёл в лаунчер? Смотри START.txt. Для первого запуска на Windows дважды нажми START.cmd.';
     }else{
       status('Архив готов');
-      details.textContent='Распакуй ZIP и на Windows дважды нажми START.cmd. Для других систем см. START.txt. Если загрузка не началась автоматически, нажми «Сохранить ZIP».';
+      details.textContent='Распакуй ZIP. Для своего лаунчера смотри START.txt. Для первого запуска на Windows дважды нажми START.cmd. Если загрузка не началась автоматически, нажми «Сохранить ZIP».';
       manual.hidden=false;
       downloadZip();
     }
