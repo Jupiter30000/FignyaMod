@@ -1,10 +1,9 @@
-﻿const list=document.querySelector('#list'), query=document.querySelector('#query'), more=document.querySelector('#more');
+const list=document.querySelector('#list'), query=document.querySelector('#query'), more=document.querySelector('#more');
 const size=v=>Math.round(v.size/1024)+' КБ';
 const file=v=>'downloads/fignya-'+v.v+'.jar';
 const latest=document.querySelector('#latest');
 latest.href=file(versions[0]);
 latest.querySelector('span').textContent=versions[0].v;
-document.querySelector('#meta').textContent='JAR · '+size(versions[0])+'   /   Minecraft — официальный сайт';
 let expanded=false;
 function render(){
  const term=query.value.trim().toLowerCase().replace(/ё/g,'е');
@@ -31,3 +30,94 @@ function render(){
 }
 more.onclick=()=>{expanded=!expanded;render();if(!expanded)document.querySelector('#archive').scrollIntoView()};
 query.oninput=render;render();
+
+const packButton=document.querySelector('#pack');
+const zipOnly=document.querySelector('#zip-only');
+const progressBox=document.querySelector('#progress');
+const dismiss=document.querySelector('#closeJob');
+const manual=document.querySelector('#manual');
+const statusText=document.querySelector('#stage');
+const details=document.querySelector('#details');
+const meter=progressBox.querySelector('progress');
+const canUnpack=typeof window.showDirectoryPicker==='function' && window.isSecureContext;
+const status=message=>{statusText.textContent=message};
+let running=false, controller=null, archive=null;
+if(canUnpack){
+  document.querySelector('#mode').textContent='Выбери папку для распаковки. Нужна лицензия.';
+  zipOnly.hidden=false;
+}
+function downloadZip(){
+  const url=URL.createObjectURL(archive.blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=Pack.base+'.zip';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),120000);
+}
+async function startPack(unpack){
+  if(running)return;
+  running=true;
+  let folder;
+  if(unpack){
+    try{
+      folder=await window.showDirectoryPicker({mode:'readwrite',id:'fignyamod'});
+    }catch(error){
+      if(error.name==='AbortError'){running=false;return;}
+      // Unsupported or blocked directory access still permits a normal download.
+    }
+  }
+  controller=new AbortController();
+  progressBox.showModal();
+  meter.hidden=false;
+  manual.hidden=true;
+  dismiss.disabled=false;
+  dismiss.textContent='Отмена';
+  details.textContent='Клиент и установщик загружаются с серверов Mojang. Для игры нужна лицензия. Оставь вкладку открытой.';
+  const task=controller;
+  try{
+    archive=await Pack.make(status,task.signal);
+    if(task.signal.aborted)return;
+    controller=null;
+    if(folder){
+      dismiss.disabled=true;
+      dismiss.textContent='Сохранение…';
+      const name=await Pack.save(folder,archive,status);
+      status('ZIP сохранён и распакован');
+      details.textContent='В выбранной папке открой '+name+' и прочитай START.txt. Установщик и мод уже внутри.';
+    }else{
+      status('Архив готов');
+      details.textContent='Распакуй ZIP и открой START.txt. Если загрузка не началась автоматически, нажми «Сохранить ZIP».';
+      manual.hidden=false;
+      downloadZip();
+    }
+  }catch(error){
+    if(task.signal.aborted){progressBox.close();return;}
+    if(archive){
+      status('Не удалось завершить распаковку');
+      details.textContent=archive.saved?'Архив '+archive.saved+' уже в выбранной папке. Распакуй его вручную в новую папку и открой START.txt.':'Сохрани ZIP и распакуй его вручную в новую папку.';
+      manual.hidden=!!archive.saved;
+    }else{
+      status('Не удалось собрать ZIP');
+      details.textContent=error.message+'. Проверь соединение и попробуй снова.';
+    }
+  }finally{
+    controller=null;
+    running=false;
+    dismiss.disabled=false;
+    dismiss.textContent='Закрыть';
+    meter.hidden=true;
+    if(manual.hidden)archive=null;
+  }
+}
+function stopJob(){
+  if(controller)controller.abort();
+  if(!running)progressBox.close();
+}
+progressBox.addEventListener('cancel',e=>{e.preventDefault();stopJob()});
+progressBox.addEventListener('close',()=>{archive=null});
+dismiss.onclick=stopJob;
+manual.onclick=downloadZip;
+packButton.onclick=()=>startPack(canUnpack);
+zipOnly.onclick=()=>startPack(false);
