@@ -9,6 +9,12 @@ const Pack = (() => {
   const maven = 'https://maven.fabricmc.net/';
   const info = 'Minecraft Java Edition ' + game + ' • FignyaMod ' + versions[0].v + `
 
+Windows — быстрый запуск
+Распакуй весь архив и дважды нажми START.cmd. Он открывает Minecraft.exe в папке сборки.
+Войди в аккаунт Microsoft с доступом к Java Edition, выбери FignyaMod и нажми «Играть».
+При первом запуске нужен интернет для загрузки Java и ресурсов.
+
+Если профиль не появился или лаунчер не открылся, используй ручную настройку.
 1. Если у тебя ещё нет Minecraft Launcher, запусти MinecraftInstaller.exe на Windows 10/11.
    На других системах скачай лаунчер с https://www.minecraft.net/ru-ru/download
 2. Войди в учётную запись Microsoft с доступом к игре. Закрой лаунчер.
@@ -106,8 +112,23 @@ const Pack = (() => {
       await add('mods/'+apiJar,maven+'net/fabricmc/fabric-api/fabric-api/'+api+'/'+apiJar,'3cc16f548efd65e5adfd3e842f46ae927ee87cd01e702fad890c3975209395bd','Скачиваем Fabric API');
       const mod='fignya-'+versions[0].v+'.jar';
       await add('mods/'+mod,'downloads/'+mod,versions[0].sha,'Проверяем FignyaMod');
-      const installer=await add('MinecraftInstaller.exe','https://launcher.mojang.com/download/MinecraftInstaller.exe',null,'Загружаем установщик Minecraft для Windows');
-      if(installer[0]!==77||installer[1]!==90||installer.length<100000)throw Error('Неверный формат установщика');
+      await add('Minecraft.exe','https://launcher.mojang.com/download/Minecraft.exe','60c59edec70f5cd7d1cf880e7a1475de6f73932dc23ae913f9c7dfeaf52489e1','Проверяем лаунчер Mojang AB');
+      await add('MinecraftInstaller.exe','https://launcher.mojang.com/download/MinecraftInstaller.exe','0fc1ded9a9459789b76104275682e603868181a0e1928ec0681810e7c8e2bf17','Проверяем установщик Microsoft');
+      const now=new Date().toISOString();
+      const installation={name:'FignyaMod',type:'custom',icon:'Grass',lastVersionId:id,created:now,lastUsed:now};
+      const config={profiles:{fignyamod:installation},selectedProfile:'fignyamod',version:3};
+      entries.push(['launcher_profiles.json',encoder.encode(JSON.stringify(config,null,2))]);
+      const start=[
+        '@echo off','setlocal DisableDelayedExpansion','pushd "%~dp0" || exit /b 1',
+        'if not exist ".\\Minecraft.exe" goto incomplete',
+        'if not exist ".\\versions\\'+id+'\\'+id+'.json" goto incomplete',
+        'if not exist ".\\mods\\'+mod+'" goto incomplete',
+        'start "" ".\\Minecraft.exe" --workDir "%CD%"',
+        'if errorlevel 1 goto incomplete','popd','exit /b 0',
+        ':incomplete','echo Cannot open Minecraft. Extract the full ZIP and see START.txt.',
+        'pause','popd','exit /b 1',''
+      ].join('\r\n');
+      entries.push(['START.cmd',encoder.encode(start)]);
       status('Собираем ZIP на этом устройстве');
       return zip(entries);
     }catch(error){

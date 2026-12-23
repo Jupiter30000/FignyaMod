@@ -74,7 +74,7 @@ async function startPack(unpack){
   manual.hidden=true;
   dismiss.disabled=false;
   dismiss.textContent='Отмена';
-  details.textContent='Клиент и установщик загружаются с серверов Mojang. Для игры нужна лицензия. Оставь вкладку открытой.';
+  details.textContent='Клиент, лаунчер и установщик загружаются с серверов Mojang. Для игры нужна лицензия. Оставь вкладку открытой.';
   const task=controller;
   try{
     archive=await Pack.make(status,task.signal);
@@ -85,10 +85,10 @@ async function startPack(unpack){
       dismiss.textContent='Сохранение…';
       const name=await Pack.save(folder,archive,status);
       status('ZIP сохранён и распакован');
-      details.textContent='В выбранной папке открой '+name+' и прочитай START.txt. Установщик и мод уже внутри.';
+      details.textContent='В выбранной папке открой '+name+' и на Windows дважды нажми START.cmd. Выбери FignyaMod и нажми «Играть».';
     }else{
       status('Архив готов');
-      details.textContent='Распакуй ZIP и открой START.txt. Если загрузка не началась автоматически, нажми «Сохранить ZIP».';
+      details.textContent='Распакуй ZIP и на Windows дважды нажми START.cmd. Для других систем см. START.txt. Если загрузка не началась автоматически, нажми «Сохранить ZIP».';
       manual.hidden=false;
       downloadZip();
     }
@@ -96,7 +96,7 @@ async function startPack(unpack){
     if(task.signal.aborted){progressBox.close();return;}
     if(archive){
       status('Не удалось завершить распаковку');
-      details.textContent=archive.saved?'Архив '+archive.saved+' уже в выбранной папке. Распакуй его вручную в новую папку и открой START.txt.':'Сохрани ZIP и распакуй его вручную в новую папку.';
+      details.textContent=archive.saved?'Архив '+archive.saved+' уже в выбранной папке. Распакуй его вручную в новую папку и на Windows дважды нажми START.cmd. Для других систем см. START.txt.':'Сохрани ZIP и распакуй его вручную в новую папку.';
       manual.hidden=!!archive.saved;
     }else{
       status('Не удалось собрать ZIP');
