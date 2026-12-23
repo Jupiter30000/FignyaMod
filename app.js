@@ -41,6 +41,27 @@ const details=document.querySelector('#details');
 const meter=progressBox.querySelector('progress');
 const canUnpack=typeof window.showDirectoryPicker==='function' && window.isSecureContext;
 const status=message=>{statusText.textContent=message};
+const selector=document.querySelector('.platforms');
+const pitch=document.querySelector('#pitch'), desktopPitch=pitch.textContent;
+const edition=document.querySelector('#edition'), desktopEdition=edition.textContent;
+const ua=navigator.userAgent;
+const isMobile=/iPhone|iPad|iPod|Android/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let platform;
+function selectPlatform(os){
+  platform=os;
+  const mobile=os==='bedrock';
+  for(const button of selector.querySelectorAll('button')){
+    button.setAttribute('aria-pressed',String(button.dataset.os===os));
+  }
+  document.querySelector('#desktop').hidden=mobile;
+  document.querySelector('#mobile').hidden=!mobile;
+  edition.textContent=mobile?'MINECRAFT BEDROCK · БЕТА':desktopEdition;
+  pitch.textContent=mobile?'Ищи белые рощи, сражайся с Сасиками и собирай сасовое снаряжение на телефоне или планшете.':desktopPitch;
+  document.querySelector('#meta').textContent='Java 26.1.2 + Fabric + мод · '+({windows:'Windows',linux:'Linux',mac:'macOS'}[os]||'Java');
+}
+selector.hidden=false;
+selector.querySelectorAll('button').forEach(button=>button.onclick=()=>selectPlatform(button.dataset.os));
+selectPlatform(isMobile?'bedrock':/Mac/i.test(ua)?'mac':/Linux/i.test(ua)?'linux':'windows');
 let running=false, controller=null, archive=null;
 if(canUnpack){
   document.querySelector('#mode').textContent='Скачивание без входа. Для игры нужна лицензия.';
@@ -77,7 +98,9 @@ async function startPack(unpack){
   details.textContent='Логин и пароль для скачивания не нужны. Оставь вкладку открытой.';
   const task=controller;
   try{
-    archive=await Pack.make(status,task.signal);
+    const windows=platform==='windows';
+    const next=windows?'Уже вошёл в лаунчер? Смотри START.txt. Для первого запуска на Windows дважды нажми START.cmd.':'Открой START.txt для настройки профиля Fabric в своём лаунчере.';
+    archive=await Pack.make(status,task.signal,platform);
     if(task.signal.aborted)return;
     controller=null;
     if(folder){
@@ -85,10 +108,10 @@ async function startPack(unpack){
       dismiss.textContent='Сохранение…';
       const name=await Pack.save(folder,archive,status);
       status('ZIP сохранён и распакован');
-      details.textContent='В выбранной папке открой '+name+'. Уже вошёл в лаунчер? Смотри START.txt. Для первого запуска на Windows дважды нажми START.cmd.';
+      details.textContent='В выбранной папке открой '+name+'. '+next;
     }else{
       status('Архив готов');
-      details.textContent='Распакуй ZIP. Для своего лаунчера смотри START.txt. Для первого запуска на Windows дважды нажми START.cmd. Если загрузка не началась автоматически, нажми «Сохранить ZIP».';
+      details.textContent='Распакуй ZIP. '+next+' Если загрузка не началась автоматически, нажми «Сохранить ZIP».';
       manual.hidden=false;
       downloadZip();
     }
@@ -96,7 +119,7 @@ async function startPack(unpack){
     if(task.signal.aborted){progressBox.close();return;}
     if(archive){
       status('Не удалось завершить распаковку');
-      details.textContent=archive.saved?'Архив '+archive.saved+' уже в выбранной папке. Распакуй его вручную в новую папку и на Windows дважды нажми START.cmd. Для других систем см. START.txt.':'Сохрани ZIP и распакуй его вручную в новую папку.';
+      details.textContent=archive.saved?'Архив '+archive.saved+' уже в выбранной папке. Распакуй его вручную в новую папку и открой START.txt.':'Сохрани ZIP и распакуй его вручную в новую папку.';
       manual.hidden=!!archive.saved;
     }else{
       status('Не удалось собрать ZIP');

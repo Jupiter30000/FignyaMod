@@ -25,3 +25,25 @@ progress{width:100%;margin-top:20px;accent-color:var(--green)}
 .zip-how p{margin:12px 0;border:0;padding:0;line-height:1.55}
 @media(max-width:1020px){#pack{font-size:14px}.pack-options{font-size:12px}}
 @media(max-width:560px){#pack{font-size:16px}.pack-options{font-size:12px}.zip-how{padding:10px 16px}}
+
+.platforms{display:inline-flex;max-width:100%;margin-bottom:20px;gap:3px;padding:4px;border:1px solid #55486c;background:#110d22e8;border-radius:11px}
+.platforms button{font:600 14px "Segoe UI",sans-serif;border:0;border-radius:7px;background:transparent;padding:10px 15px;color:#d4cce9}
+.platforms button[aria-pressed=true]{color:white;background:#544376;box-shadow:inset 0 1px #9180b7}
+.platforms button:hover{color:var(--green)}
+.pocket{padding:38px 0 33px;border-bottom:1px solid var(--line)}
+.pocket-header{display:flex;align-items:center;gap:15px}
+.pocket-header img{image-rendering:pixelated}
+.pocket-header .tag{justify-content:flex-start;color:#c5abfc;margin-bottom:4px}
+.pocket h2{margin:0;font-size:clamp(21px,2.1vw,30px);line-height:1.2}
+.pocket p{color:#d2cde4;margin:13px 0;max-width:880px}
+.pocket-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.pocket-steps>div{background:#1b192b;border:1px solid #38334f;padding:20px;border-radius:12px}
+.pocket-steps strong{font-size:18px}
+.pocket-steps p{font-size:15px;margin-bottom:0}
+.pocket-steps .button{width:fit-content;height:42px;font-size:15px;margin:16px 0 4px}
+.pocket summary{cursor:pointer;color:var(--green);font-weight:600}
+.pocket code,.install code{overflow-wrap:anywhere}
+@media(max-width:800px){.pocket-steps{grid-template-columns:1fr}.pocket{padding:28px 0}.pocket-header img{width:38px;height:38px}}
+@media(max-width:560px){.platforms{width:100%;max-width:355px}.platforms button{flex:1;padding:10px 3px;font-size:13px}.intro .tag{letter-spacing:1px}.pocket-steps>div{padding:16px}}
+.pocket details+details{margin-top:12px}
+.pocket details a{color:#d7beff;text-decoration:underline;text-underline-offset:3px}

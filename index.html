@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FignyaMod — скачать мод для Minecraft Java 26.1.2</title>
-<meta name="description" content="Фиговый биом, ночные Сасики и новое измерение. Скачать FignyaMod для Minecraft Java 26.1.2 на Fabric. Все версии и инструкция по установке.">
+<title>FignyaMod — Minecraft Java и Bedrock для компьютера и телефона</title>
+<meta name="description" content="Скачай FignyaMod для Java 26.1.2 на Windows, macOS и Linux или аддон Bedrock для iPhone, iPad, Android и Windows.">
 <meta name="theme-color" content="#100f1b">
 <link rel="icon" href="assets/sasik3.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=bedrock01">
 <script defer src="versions.js"></script>
 <script defer src="art.js"></script>
-<script defer src="pack.js"></script>
-<script defer src="app.js"></script>
+<script defer src="pack.js?v=bedrock01"></script>
+<script defer src="app.js?v=bedrock01"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -23,13 +23,26 @@
 <main>
 <section class="hero"><canvas width="720" height="280" id="land" aria-hidden="true"></canvas>
 <div class="wrap intro">
-<div class="tag"><i></i> MINECRAFT JAVA 26.1.2 <b> / </b> FABRIC</div>
+<div class="tag"><i></i><span id="edition">MINECRAFT JAVA 26.1.2 · FABRIC</span></div>
 <h1 aria-label="FignyaMod"><canvas id="title" width="560" height="92" aria-hidden="true">FignyaMod</canvas></h1>
-<p>Исследуй белый лес, охоться на Сасиков и открой портал в Фиговое измерение.</p>
+<p id="pitch">Исследуй белый лес, охоться на Сасиков и открой портал в Фиговое измерение.</p>
+<div class="platforms" role="group" aria-label="Выбери платформу" hidden>
+<button type="button" data-os="windows">Windows</button>
+<button type="button" data-os="mac">macOS</button>
+<button type="button" data-os="linux">Linux</button>
+<button type="button" data-os="bedrock">Bedrock</button>
+</div>
+<div id="mobile" hidden>
+<div class="actions"><a class="button primary addon-link" href="downloads/FignyaMod-Bedrock-0.1.0.mcaddon" download><svg><use href="#down"/></svg> Скачать аддон <span>0.1.0</span></a>
+<a class="button other" href="#bedrock">Как установить</a></div>
+<small>iPhone · iPad · Android · Windows<br>Файл .mcaddon для Minecraft Bedrock 1.21.90+</small>
+</div>
+<div id="desktop">
 <div class="actions"><a class="button primary" id="latest" href="downloads/fignya-1.22.1.jar" download><svg><use href="#down"/></svg> Скачать мод <span>1.22.1</span></a>
 <button class="button other" id="pack" type="button"><svg><use href="#down"/></svg> Скачать Minecraft <span>ZIP</span></button></div>
 <small id="meta">Java 26.1.2 + Fabric + мод · около 82 МБ</small>
 <div class="pack-options"><span id="mode">Скачивание без входа. Для игры нужна лицензия.</span> <button type="button" id="zip-only" hidden>Только ZIP</button></div>
+</div>
 <dialog id="progress" aria-labelledby="jobTitle">
  <h2 id="jobTitle">Minecraft Java 26.1.2</h2>
  <progress aria-label="Загрузка файлов"></progress>
@@ -41,19 +54,41 @@
  </div>
 </dialog>
 </div></section>
+<section id="bedrock" class="wrap pocket">
+<div class="pocket-header"><img src="assets/sasik3.png" width="48" height="48" alt=""><div><div class="tag">BEDROCK · БЕТА 0.1.0</div><h2>FignyaMod на телефоне и планшете</h2></div></div>
+<p>Для iPhone, iPad, Android и Windows с Minecraft Bedrock 1.21.90 или новее. Внутри 16 блоков, 45 предметов и 56 рецептов. Ищи белые рощи в новых областях мира. Ночью на белых блоках появляются Сасики четырёх размеров.</p>
+<div class="pocket-steps">
+<div><strong>1. Скачай аддон</strong><p>На iPhone или iPad открой Safari и сохрани файл в «Загрузки». Оставь расширение <code>.mcaddon</code>.</p>
+<a class="button primary addon-link" href="downloads/FignyaMod-Bedrock-0.1.0.mcaddon" download><svg><use href="#down"/></svg>Скачать .mcaddon</a></div>
+<div><strong>2. Открой в Minecraft</strong><p>В приложении «Файлы» выбери «Загрузки». Удерживай файл и выбери «Открыть в» или «Поделиться» → Minecraft. Дождись импорта обоих наборов.</p></div>
+<div><strong>3. Включи наборы</strong><p>Создай мир или его копию. В настройках мира активируй FignyaMod в наборах параметров и проверь набор ресурсов. Запусти мир.</p></div>
+</div>
+<details><summary>Если Minecraft не открывает .mcaddon</summary>
+<p>Открой в Minecraft два файла по очереди. Сначала импортируй <a href="downloads/FignyaMod-Bedrock-0.1.0-RP.mcpack" download>набор ресурсов (.mcpack)</a>, затем <a href="downloads/FignyaMod-Bedrock-0.1.0-BP.mcpack" download>набор параметров (.mcpack)</a>. После импорта включи их в настройках мира. Если общий файл уже импортирован, повторять установку не нужно.</p>
+</details>
+<details><summary>Чем отличается версия Bedrock и с чего начать</summary>
+<p>Сделай четыре блока фигни из снежного блока и костной муки. Из блока фигни и дубового бревна получится белое бревно. Съешь Сас для скорости II и регенерации III.</p>
+<p>В Испарителе разложи ингредиенты с углём как на верстаке. Кусок Саса и уголь дают Крафтабельный Сас. На обычном верстаке из Ока Саса и фигнёвого кристалла получается Обсос. Для Блока Перды положи в Испаритель обычный Блок сасанутости, Обсос и уголь.</p>
+<p>Это первая версия для Bedrock. Белые рощи растут в обычных биомах. Отдельное измерение, портал, компасы, поводок, копья, мотыги и улучшения брошенными кристаллами пока доступны только в Java. Набор проверен на сервере Bedrock, импорт на iPhone и iPad ещё не проверен.</p>
+</details>
+</section>
 <section class="wrap archive" id="archive">
-<div class="bar"><h2>Все версии <span id="amount">26</span></h2>
+<div class="bar"><h2>Java <span id="amount">26</span></h2>
 <label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="Поиск по версиям" aria-label="Поиск по версии или обновлению"></label></div>
 <div id="list"></div>
 <noscript><p>Для поиска включи JavaScript. <a href="https://github.com/Jupiter30000/FignyaMod/tree/main/downloads">Открыть архив на GitHub</a></p></noscript>
 <div class="controls"><button id="more" hidden>Показать все версии</button><a href="downloads/SHA256SUMS.txt" download>Контрольные суммы SHA-256</a></div>
 </section>
-<section class="wrap install" id="install"><h2>Как установить</h2>
+<section class="wrap install" id="install"><h2>Установка Java Edition</h2>
+<p>Играешь на iPhone или iPad? <a href="#bedrock">Открыть инструкцию Bedrock</a></p>
+<div class="zip-how"><h3>macOS и Linux</h3>
+<p>Выбери свою систему над кнопками загрузки. Установи <a href="https://fabricmc.net/use/installer/">Fabric через Universal JAR</a> для Minecraft 26.1.2 с Loader 0.19.3. Распакуй ZIP и выбери его папку с <code>mods</code> в настройках новой установки Fabric. В архиве уже есть мод и Fabric API.</p>
+<p>Если скачал один JAR, помести его и Fabric API в папку <code>mods</code> своего профиля. Обычный путь на Mac — <code>~/Library/Application Support/minecraft/mods</code>, на Linux — <code>~/.minecraft/mods</code>. <a href="https://docs.fabricmc.net/players/installing-fabric/macos">Инструкция для Mac</a> · <a href="https://docs.fabricmc.net/players/installing-fabric/linux">Инструкция для Linux</a></p></div>
 <div class="zip-how"><h3>Уже вошёл в Minecraft Launcher?</h3>
 <p>Если у тебя есть профиль Fabric для Java 26.1.2, распакуй ZIP и открой привычный лаунчер. В разделе «Установки» создай новую установку с версией Fabric и выбери папку сборки с подпапкой <code>mods</code> в поле «Папка игры». Нажми «Играть». Запускать второй лаунчер из архива не нужно.</p>
-<h3>Если скачиваешь Minecraft в ZIP впервые</h3>
+<h3>Первая установка на Windows</h3>
 <p>Выбери папку в Chrome или Edge на компьютере. Сайт сохранит архив и распакует его в новую папку. Если браузер скачал только ZIP, распакуй его вручную. Понадобится около 160 МБ для архива с копией файлов и дополнительное место для ресурсов игры.</p>
-<p>На Windows открой распакованную папку и дважды нажми <code>START.cmd</code>. Выбери FignyaMod и нажми «Играть». Если лаунчер попросит войти, используй аккаунт Microsoft с лицензией Java Edition. Для первого запуска нужен интернет. Если лаунчер не открылся или у тебя другая система, смотри <code>START.txt</code>.<br>Лаунчер подписан Mojang AB, установщик — Microsoft Corporation. Архив, мод и START.cmd не подписаны.</p></p>
+<p>На Windows открой распакованную папку и дважды нажми <code>START.cmd</code>. Выбери FignyaMod и нажми «Играть». Если лаунчер попросит войти, используй аккаунт Microsoft с лицензией Java Edition. Для первого запуска нужен интернет. Если лаунчер не открылся или у тебя другая система, смотри <code>START.txt</code>.<br>Лаунчер подписан Mojang AB, установщик — Microsoft Corporation. Архив, мод и START.cmd не подписаны.</p>
 <p>Файлы игры загружаются напрямую с серверов Mojang. <a href="https://www.minecraft.net/ru-ru/eula">Условия Minecraft</a></p></div>
 <h3>Если скачиваешь только мод</h3>
 <ol><li><h3>Подготовь игру</h3>Установи <a href="https://www.minecraft.net/ru-ru/download">Minecraft Java Edition</a> и запусти версию <strong>26.1.2</strong> хотя бы один раз. Закрой игру.</li>

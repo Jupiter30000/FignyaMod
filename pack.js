@@ -36,6 +36,25 @@ Windows — первый запуск
 Условия игры https://www.minecraft.net/ru-ru/eula
 Сайт мода https://jupiter30000.github.io/FignyaMod/
 `;
+  function guide(os) {
+    if(os==='windows')return info;
+    const mac=os==='mac';
+    const path=mac?'~/Library/Application Support/minecraft':'~/.minecraft';
+    const docs='https://docs.fabricmc.net/players/installing-fabric/'+(mac?'macos':'linux');
+    return [
+      'Minecraft Java '+game+' • FignyaMod '+versions[0].v+' • '+(mac?'macOS':'Linux'),'',
+      'Для игры нужен аккаунт с доступом к Java Edition. Перед обновлением сделай копию мира.',
+      '1. Распакуй архив. Установи Minecraft Launcher с https://www.minecraft.net/ru-ru/download',
+      '2. Запусти версию '+game+' один раз и закрой игру и лаунчер.',
+      '3. Установи профиль '+id+' через Fabric Universal JAR. Инструкция '+docs,
+      '4. В лаунчере выбери Java Edition → Установки → Новая установка и версию '+id+'.',
+      '5. Укажи распакованную папку, содержащую mods, в поле «Папка игры». Нажми «Играть».',
+      'Если у тебя уже есть профиль Fabric, можешь скопировать два JAR из mods в папку mods профиля.',
+      'Обычный каталог игры — '+path+'. Не смешивай несколько версий одного мода.',
+      'Файлы versions и libraries можно скопировать в каталог игры с сохранением существующих файлов.',
+      'Условия игры https://www.minecraft.net/ru-ru/eula'
+    ].join('\n');
+  }
   // ZIP32, method 0. JARs already contain compressed data.
   const table = Uint32Array.from({length:256}, (_,i) => {
     for(let b=0;b<8;b++) i=(i&1)?(0xedb88320^(i>>>1)):(i>>>1);
@@ -86,8 +105,9 @@ Windows — первый запуск
     }
     return bytes;
   }
-  async function make(status,signal) {
-    const entries=[['START.txt',encoder.encode('\ufeff'+info)]];
+  async function make(status,signal,os='windows') {
+    if(!['windows','mac','linux'].includes(os))throw Error('Выбери систему для Java');
+    const entries=[['START.txt',encoder.encode('\ufeff'+guide(os))]];
     let step='';
     async function add(path,url,hash,label) {
       step=label;
@@ -117,23 +137,25 @@ Windows — первый запуск
       await add('mods/'+apiJar,maven+'net/fabricmc/fabric-api/fabric-api/'+api+'/'+apiJar,'3cc16f548efd65e5adfd3e842f46ae927ee87cd01e702fad890c3975209395bd','Скачиваем Fabric API');
       const mod='fignya-'+versions[0].v+'.jar';
       await add('mods/'+mod,'downloads/'+mod,versions[0].sha,'Проверяем FignyaMod');
-      await add('Minecraft.exe','https://launcher.mojang.com/download/Minecraft.exe','60c59edec70f5cd7d1cf880e7a1475de6f73932dc23ae913f9c7dfeaf52489e1','Проверяем лаунчер Mojang AB');
-      await add('MinecraftInstaller.exe','https://launcher.mojang.com/download/MinecraftInstaller.exe','0fc1ded9a9459789b76104275682e603868181a0e1928ec0681810e7c8e2bf17','Проверяем установщик Microsoft');
-      const now=new Date().toISOString();
-      const installation={name:'FignyaMod',type:'custom',icon:'Grass',lastVersionId:id,created:now,lastUsed:now};
-      const config={profiles:{fignyamod:installation},selectedProfile:'fignyamod',version:3};
-      entries.push(['launcher_profiles.json',encoder.encode(JSON.stringify(config,null,2))]);
-      const start=[
-        '@echo off','setlocal DisableDelayedExpansion','pushd "%~dp0" || exit /b 1',
-        'if not exist ".\\Minecraft.exe" goto incomplete',
-        'if not exist ".\\versions\\'+id+'\\'+id+'.json" goto incomplete',
-        'if not exist ".\\mods\\'+mod+'" goto incomplete',
-        'start "" ".\\Minecraft.exe" --workDir "%CD%"',
-        'if errorlevel 1 goto incomplete','popd','exit /b 0',
-        ':incomplete','echo Cannot open Minecraft. Extract the full ZIP and see START.txt.',
-        'pause','popd','exit /b 1',''
-      ].join('\r\n');
-      entries.push(['START.cmd',encoder.encode(start)]);
+      if(os==='windows'){
+        await add('Minecraft.exe','https://launcher.mojang.com/download/Minecraft.exe','60c59edec70f5cd7d1cf880e7a1475de6f73932dc23ae913f9c7dfeaf52489e1','Проверяем лаунчер Mojang AB');
+        await add('MinecraftInstaller.exe','https://launcher.mojang.com/download/MinecraftInstaller.exe','0fc1ded9a9459789b76104275682e603868181a0e1928ec0681810e7c8e2bf17','Проверяем установщик Microsoft');
+        const now=new Date().toISOString();
+        const installation={name:'FignyaMod',type:'custom',icon:'Grass',lastVersionId:id,created:now,lastUsed:now};
+        const config={profiles:{fignyamod:installation},selectedProfile:'fignyamod',version:3};
+        entries.push(['launcher_profiles.json',encoder.encode(JSON.stringify(config,null,2))]);
+        const start=[
+          '@echo off','setlocal DisableDelayedExpansion','pushd "%~dp0" || exit /b 1',
+          'if not exist ".\\Minecraft.exe" goto incomplete',
+          'if not exist ".\\versions\\'+id+'\\'+id+'.json" goto incomplete',
+          'if not exist ".\\mods\\'+mod+'" goto incomplete',
+          'start "" ".\\Minecraft.exe" --workDir "%CD%"',
+          'if errorlevel 1 goto incomplete','popd','exit /b 0',
+          ':incomplete','echo Cannot open Minecraft. Extract the full ZIP and see START.txt.',
+          'pause','popd','exit /b 1',''
+        ].join('\r\n');
+        entries.push(['START.cmd',encoder.encode(start)]);
+      }
       status('Собираем ZIP на этом устройстве');
       return zip(entries);
     }catch(error){
