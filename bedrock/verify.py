@@ -6,7 +6,7 @@ from pathlib import Path
 from uuid import UUID
 
 root = Path(__file__).resolve().parents[1]
-stem = 'FignyaMod-Bedrock-0.1.0'
+stem = 'FignyaMod-Bedrock-0.2.0'
 out = root / 'downloads'
 ids = set()
 packs = {}
@@ -36,7 +36,17 @@ bp, rp = packs['BP'], packs['RP']
 dep = json.loads(bp['manifest.json'])['dependencies'][0]
 res = json.loads(rp['manifest.json'])['header']
 assert all(res[k] == dep[k] for k in ('uuid','version'))
-assert bp['scripts/main.js'] == (root / 'bedrock/main.js').read_bytes()
+for script in (root / 'bedrock').glob('*.js'):
+    assert bp['scripts/'+script.name] == script.read_bytes()
+assert 'biomes/figoviy_biom.json' in bp
+assert res['version'] == [0,2,0]
+assert res['min_engine_version'] == [1,26,40]
+with zipfile.ZipFile(out / 'FignyaMod-Bedrock-0.1.0.mcaddon') as old:
+    for part, files in [('BP', bp), ('RP', rp)]:
+        with zipfile.ZipFile(io.BytesIO(old.read('FignyaMod_'+part+'.mcpack'))) as previous:
+            before = json.loads(previous.read('manifest.json'))['header']
+            after = json.loads(files['manifest.json'])['header']
+            assert before['uuid'] == after['uuid'] and before['version'] < after['version']
 assert stem+'.mcaddon' in index
 definitions = set()
 textures = {}
@@ -82,5 +92,5 @@ for path, raw in bp.items():
     for name in names:
         assert name.startswith('minecraft:') or name in definitions, (path,name)
     count += 1
-assert len(definitions) == 61 and count == 56
+assert len(definitions) == 78 and count == 76
 print('Bedrock verified:',len(definitions),'definitions,',count,'recipes')

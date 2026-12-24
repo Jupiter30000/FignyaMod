@@ -27,3 +27,6 @@ f2c8b8e97da1da2da3e87b04b5c6a4aff641a3bc9499a7bdd8b93eabdff441a7  fignya-1.4.0.j
 81efb84f964a147469912e5b1d4de59b91aa7debf14e01cf3359726f566aafbc  FignyaMod-Bedrock-0.1.0-BP.mcpack
 b2fc530829a494123b789253916583e8fe65e228b8cf08961664d56bd242bbf8  FignyaMod-Bedrock-0.1.0-RP.mcpack
 14237d62b23e5eb48ff73af4a47acb5bf9a02302ce325761b79b518acb45756e  FignyaMod-Bedrock-0.1.0.mcaddon
+e8da6b9bd05e202992f193c8a8a84107804f43bf17593829208e86d2417f535e  FignyaMod-Bedrock-0.2.0-BP.mcpack
+904f42ef381e691ba04b866927e3225379316833785d2b1504f24b1d8eb8d6b9  FignyaMod-Bedrock-0.2.0-RP.mcpack
+712ccf4cddd72c3d5cba4088a25d7bd2bca556ab9dc0bf74d1a7fae865354718  FignyaMod-Bedrock-0.2.0.mcaddon

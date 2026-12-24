@@ -56,7 +56,7 @@ function selectPlatform(os){
   document.querySelector('#desktop').hidden=mobile;
   document.querySelector('#mobile').hidden=!mobile;
   edition.textContent=mobile?'MINECRAFT BEDROCK · БЕТА':desktopEdition;
-  pitch.textContent=mobile?'Ищи белые рощи, сражайся с Сасиками и собирай сасовое снаряжение на телефоне или планшете.':desktopPitch;
+  pitch.textContent=mobile?'Найди Фиговый биом, приведи Сасика к порталу и открой Фиговое измерение.':desktopPitch;
   document.querySelector('#meta').textContent='Java 26.1.2 + Fabric + мод · '+({windows:'Windows',linux:'Linux',mac:'macOS'}[os]||'Java');
 }
 selector.hidden=false;
